@@ -7,6 +7,9 @@ public abstract class Weapon {
     private String buff;
 
 //CONS
+    public Weapon(String name, Double accuracy) {
+        this(name, accuracy, "");
+    }
     public Weapon(String name, Double accuracy, String buff) {
         this.name = name;
         this.accuracy = accuracy;

@@ -1,4 +1,5 @@
 package battleRoyal;
+import java.util.Arrays;
 import java.util.Scanner;
 
 
@@ -9,20 +10,39 @@ public class Game {
     private Integer noPlayers;
     private Character[] players;
     private Integer leftALive; //ADD THIS CHARACTERISTIC
+    
+    public enum DifficultyE{
+        EASY, HARD//enum difficulty
+    }
+    public enum CharacterE{
+        EVA(0), 
+        ELISEO(1),
+        KARLA(2), 
+        KAUE(3), 
+        GALILEA(4), 
+        GONZY(5);//enum characters
 
-    /*
-    public enum DiaSemana {
-        LUNES, MARTES, MIERCOLES, JUEVES, VIERNES, SABADO, DOMINGO
+        private final int id;
+
+        CharacterE(int id) {
+            this.id = id;
+        }
+
+        public int getId() {
+            return id;
+        }
     }
-    public enum  {
-        LUNES, MARTES, MIERCOLES, JUEVES, VIERNES, SABADO, DOMINGO
+    public enum  WeaponsE{
+        DEMONSWORD, FAN, TORETO //enum weapons
     }
-    */
+    public enum  AbilitiesE{//DELETE
+        NORMALATK, SKILL, ULT //enum abilities
+    }
 
     public Game(Integer noPlayers){
         this.round = 0;
         this.noPlayers = noPlayers;
-        this.players = new Character[noPlayers];
+        this.players = new Character[MAX_NO_PLAYERS];
     }
     
 /////!!!!!!!!!!!!!!
@@ -41,137 +61,193 @@ public class Game {
     public Character[] getPlayers() {
         return players;
     }
-    /* 
-    public void setPlayers(Character[] players) {
-        this.players = players;
+    public void SetPlayer(int index, Character player) {
+        this.players[index] = player;
     }
-    */
 
-    public void setPlayers(){
-        Boolean[] myBooleans = new Boolean[MAX_NO_CHARACTERS]; //MUST BE EASIER WAY TO DO THS
-        for(int i = 0; i < MAX_NO_PLAYERS; i++){
-            myBooleans[i] = true;
+    static Game CreateGame(){//GOOD
+        Scanner sc = new Scanner(System.in);
+
+        int myNoPlayers = 0;
+        boolean valid = false;
+
+        while (!valid) {
+            try {
+                System.out.print("Enter number of players : ");
+                myNoPlayers = sc.nextInt();
+                sc.nextLine();
+
+                if (myNoPlayers > MAX_NO_PLAYERS) {
+                    throw new Exception("The number must be <=" + MAX_NO_PLAYERS);
+                }
+                if (myNoPlayers <= 0) {
+                    throw new Exception("The number must be > 0");
+                }
+
+                valid = true;
+
+            } catch (java.util.InputMismatchException e) {
+                System.out.println("Error: Please enter an integer.");
+                sc.nextLine();
+
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+            }
         }
+
+        valid = false;
+        DifficultyE myDifficulty = null;
+
+        while (!valid) {
+            try {
+                System.out.print("Choose a difficulty: ");
+                String input = sc.nextLine().toUpperCase();
+
+                myDifficulty = DifficultyE.valueOf(input);
+                valid = true;
+
+            } catch (IllegalArgumentException e) {
+                System.out.println("Invalid Character! Try again.");
+            }
+        }
+
+        Game myGame = new Game(myNoPlayers);
+        myGame.InitializePlayers(myDifficulty, sc);
+
+        sc.close();
+        return myGame;
+    }
+
+    public void InitializePlayers(DifficultyE myDifficulty, Scanner sc){//GOOD
+        Boolean[] myBooleans = new Boolean[MAX_NO_CHARACTERS];
+        Arrays.fill(myBooleans, true);
+        Character myCharacter = null;
+        
 
         for(int i = 0; i < this.noPlayers; i++){
-            this.players[i] = ChooseCharacter(myBooleans);
+            myCharacter = ChooseCharacter(myBooleans, sc);
+            myCharacter.applyWeaponBuff();
+            this.SetPlayer(i, myCharacter);
         }
-    }
 
-    static Character ChooseCharacter(Boolean[] myBooleans){
-        //TODO
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.println("Characters description and their abilities");
-        Integer myCharacter = scanner.nextInt(); //error handling!!!!!1
-        while(myBooleans[myCharacter] == false){
-            System.out.println("That character is already choosen. Choose another one");
-            myCharacter = scanner.nextInt();
-        }
-        scanner.close();
-
-        Weapon myWeapon = ChooseWeapon();
-        myBooleans[myCharacter - 1] = false; //CREATING A COPY OF BOOLEANS?
-        switch (myCharacter) {
-            case 1:
-                return new Eva(myWeapon);
-            case 2:
-                return new Karla(myWeapon);
+        switch (myDifficulty) {
+            case EASY:
+                for(int i = this.noPlayers; i < MAX_NO_PLAYERS; i++){
+                    this.SetPlayer(i, new RobotEasy());
+                }
+                break;
+            case HARD:
+                for(int i = this.noPlayers; i < MAX_NO_PLAYERS; i++){
+                    this.SetPlayer(i, new RobotHard());
+                }
+                break;
             default:
-                return new Kaue(myWeapon);
+                break;
+        }
+    }
+
+    static Character ChooseCharacter(Boolean[] myBooleans, Scanner sc){//GOOD
+        CharacterE myCharacter = null;
+        boolean valid = false;
+
+        while (!valid) {
+            try {
+                System.out.print("Choose a character: ");
+                String input = sc.nextLine().toUpperCase();
+
+                myCharacter = CharacterE.valueOf(input);
+                if (myBooleans[myCharacter.getId()] == false) {
+                    throw new Exception("That character has already been choosen.");
+                }
+                valid = true;
+
+            } catch (IllegalArgumentException e) {
+                System.out.println("Invalid Character! Try again.");
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+            }
         }
 
+        Weapon myWeapon = ChooseWeapon(sc);
+
+        switch (myCharacter) {
+            case EVA:
+                myBooleans[0] = false;
+                return new Eva(myWeapon);
+            case ELISEO:
+                myBooleans[1] = false;
+                return new Eliseo(myWeapon);
+            case KARLA:
+                myBooleans[2] = false;
+                return new Karla(myWeapon);
+            case KAUE:
+                myBooleans[3] = false;
+                return new Kaue(myWeapon);
+            case GALILEA:
+                myBooleans[4] = false;
+                return new Galilea(myWeapon);
+            case GONZY:
+                myBooleans[5] = false;
+                return new Gonzy(myWeapon);
+            default:
+                return null;
+        }
     }
-    static Weapon ChooseWeapon(){
-        //TODO
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("Weapons description and their accuracy");
-        Integer myWeapon = scanner.nextInt(); //error handling!!!!!1
-        scanner.close();
+
+    static Weapon ChooseWeapon(Scanner sc){//GOOD
+        WeaponsE myWeapon = null;
+        boolean valid = false;
+
+        while (!valid) {
+            try {
+                System.out.print("Choose a weapon: ");
+                String input = sc.nextLine().toUpperCase();
+
+                myWeapon = WeaponsE.valueOf(input);
+                valid = true;
+
+            } catch (IllegalArgumentException e) {
+                System.out.println("Invalid Weapon! Try again.");
+            }
+        }
 
         switch (myWeapon) {
-            case 1:
+            case DEMONSWORD:
                 return new Dsword();
-            case 2:
+            case FAN:
                 return new Fan();
-            default:
+            case TORETO:
                 return new Toreto();
-        }
-    }
-
-    public Boolean CheckWin(){ //RETURNS TRUE IF THERE IS A WINNER
-        int i = 0;
-
-        while (true) {
-            if (this.players[i].getHp() > 0){
-                i++;
-                break;
-            }
-            i++;
-        }
-        while(i < this.noPlayers){
-            if (this.players[i].getHp() > 0){
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    public void Turn(Character playerInTurn){
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("SELECT ABILITY: ");//ADD DESCRIPTION
-        System.out.println("SELECT AFFECTED: ");//ADD DESCRIPTION
-        switch (playerInTurn) { //??CAN DO SWITCH WITH CHARACTER
-            case value:
-                
-                break;
-        
             default:
-                break;
+                return null;
         }
-
-        //CHECK AFFECTED, HP NEVER LESS THAN 0 AND MESSAGE FOR BEING DEAD
-
-        scanner.close();
     }
 
-    public Character MyGame(){
-        for(int i = 0; i < noPlayers; i ++){
-            Turn(this.players[i]);
-            this.CheckWin();
-        }
+    public void Play(){
+        while(true){
+            for(int i = 0; i < noPlayers; i++){
+                if(players[i].getHp() > 0){
+                    players[i].Turn();
+                }
+            }
 
-        this.round ++;
-        //RETURN WINNER
+            for(int i = noPlayers; i < MAX_NO_PLAYERS; i++){
+                players[i].Turn();
+            }
+        }
     }
+
 
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        System.err.println("======WELCOME TO BATTLE ROYAL======");
 
+        Game myGame = CreateGame();
 
-        //CHOOSE NUMBER OF CHARACTERS
-        System.err.println("WELCOME");
-        System.err.println("Enter number of players: "); //ADD ERROR HANDLING!!!!!!!
-        Integer noPlayers = scanner.nextInt();
-        while(noPlayers > MAX_NO_PLAYERS){
-            System.out.println("Invalid. Max number of players is " + MAX_NO_PLAYERS + "."); 
-            System.err.println("Enter number of players: ");
-            noPlayers = scanner.nextInt();
+        System.out.println(myGame.getNoPlayers());
+        for(int i = 0; i < MAX_NO_PLAYERS; i++){
+            System.out.println(myGame.players[i].toString());
         }
-
-        //scanner.close();
-
-
-        //PLAYER CHOOSING CHARACTERS
-        Game myGame = new Game(noPlayers);
-        myGame.setPlayers();
-
-        while()
-
-    }
-
-    
+    } 
 }
 
 /*
