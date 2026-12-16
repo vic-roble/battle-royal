@@ -8,7 +8,7 @@ Players can choose their characters and weapons, while AI-controlled robots fill
 
 - A total of **6 characters** participate in every game.
 - Players can choose between **1 and 6 human players**.
-- Any remaining slots are filled by AI-controlled robots.
+- Any remaining slots are filled by robots.
 - Each character can only be selected once.
 - Choose your weapon freely, regardless of your character type.
 - The game ends when only one character remains alive.
@@ -44,8 +44,8 @@ There are two difficulty levels:
 
 | Difficulty | Description |
 |---|---|
-| **Easy** | Robots use easier decision-making strategies. |
-| **Hard** | Robots use more challenging decision-making strategies. |
+| **Easy** | Robots have basic properties |
+| **Hard** | Robots have buffed properties |
 
 The robots' characteristics depend on the selected difficulty.
 
