@@ -1,4 +1,4 @@
-package battleRoyal;
+package battleroyal.weapons;
 
 public class DefWeapon extends Weapon{
     public static final String name = "Default weapon";

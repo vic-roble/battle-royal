@@ -1,4 +1,5 @@
-package battleRoyal;
+package battleroyal.weapons;
+import battleroyal.characters.Character;
 
 public class Fan extends Weapon{
     public static final String name = "Fan";

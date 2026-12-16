@@ -1,4 +1,5 @@
-package battleRoyal;
+package battleroyal.weapons;
+import battleroyal.characters.Character;
 
 public abstract class Weapon {
 //VARS

@@ -1,4 +1,4 @@
-package battleRoyal;
+package battleroyal.game;
 
 /**
  * Test
@@ -23,8 +23,6 @@ public class Test {
         System.out.println(player3.compareTo(player4));
         System.out.println(player3.compareTo(player0));
         */
-
-        player0.
 
 
     }

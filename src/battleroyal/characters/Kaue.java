@@ -1,4 +1,5 @@
-package battleRoyal;
+package battleroyal.characters;
+import battleroyal.weapons.*;
 
 public class Kaue extends Damage{
 //VARS

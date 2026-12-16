@@ -1,28 +1,30 @@
-package battleRoyal;
-//import java.util.concurrent.ThreadLocalRandom;
+package battleroyal.characters;
 
-import javax.swing.Action;
+import battleroyal.actions.*;
+import battleroyal.weapons.*;
+import battleroyal.enums.*;
 
-import battleRoyal.Game.CharacterE;
+import java.util.Scanner;
+import java.util.concurrent.ThreadLocalRandom;
 
 public abstract class Character implements Actions{
 //VARS
     private String name;
-    private Integer hp; //ALWAYS BIGGER THAN 0
+    private Integer hp; 
     private Integer atk;
     private Integer stm;
     private Weapon weapon;
+    private Boolean isAlive;
     public static final Integer HP_DEF = 100;
     public static final Integer ATK_DEF = 15;
     public static final Integer STM_DEF = 1;
 
-    public enum  ActionE{
-        NORMALATK, SKILL, ULT //enum abilities
-    }
-
 //CONS
     public Character(String name, Weapon weapon){
         this(name, HP_DEF, ATK_DEF, STM_DEF, weapon);
+    }
+    public Character(String name, Integer hp, Weapon weapon){
+        this(name, hp, ATK_DEF, STM_DEF, weapon);
     }
 
     public Character(String name, Integer hp, Integer atk, Integer stm, Weapon weapon){
@@ -31,6 +33,7 @@ public abstract class Character implements Actions{
         this.atk = atk;
         this.stm = stm;
         this.weapon = weapon;
+        this.isAlive = true;
     }
 
 //GET & SET
@@ -64,8 +67,14 @@ public abstract class Character implements Actions{
     public void setWeapon(Weapon weapon) {
         this.weapon = weapon;
     }
+    public Boolean getIsAlive() {
+        return isAlive;
+    }
+    public void setIsAlive(Boolean isAlive) {
+        this.isAlive = isAlive;
+    }
 
-//INC/DEC atk, hp, stm
+    //INC/DEC atk, hp, stm
     public void incHp(Integer n){
         //Increment Hp
         this.setHp(this.getHp() + n);
@@ -119,69 +128,74 @@ public abstract class Character implements Actions{
         return this.hp.compareTo(obj.hp);
     }
 
-//METHODS
-    public void turn(Character other){
-        System.out.println("Elige accion.");
-        ActionE myAction = null;
+//METHODS Actions
+    @Override
+    public final void action(Character other, Scanner sc){
+        ActionType myAction = null;
         boolean valid = false;
 
         while (!valid) {
             try {
-                System.out.print("Choose an action: " + this.describe(););
+                System.out.print("\n" + this.describe() + "Choose an action: ");
                 String input = sc.nextLine().toUpperCase();
 
-                myCharacter = CharacterE.valueOf(input);
-                if (myBooleans[myCharacter.getId()] == false) {
-                    throw new Exception("That character has already been choosen.");
+                myAction = ActionType.valueOf(input);
+                if (this.getStm() < myAction.getStmCost()) {
+                    throw new Exception("You do not have enough stamina to perform this action.");
                 }
                 valid = true;
 
             } catch (IllegalArgumentException e) {
-                System.out.println("Invalid Character! Try again.");
+                System.out.println("Invalid action! Try again.");
             } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
         }
 
-        Weapon myWeapon = ChooseWeapon(sc);
+        switch (myAction) {
+            case SKIP:
+                break;
+            case NORMALATK:
+                this.normalAtk(other);
+                break;
+            case SKILL:
+                this.skill(other);
+                break;
+            case ULT:
+                this.ult(other);
+                break;
+        }  
 
-        switch (myCharacter) {
-            case EVA:
-                myBooleans[0] = false;
-                return new Eva(myWeapon);
-            case ELISEO:
-                myBooleans[1] = false;
-                return new Eliseo(myWeapon);
-            case KARLA:
-                myBooleans[2] = false;
-                return new Karla(myWeapon);
-        }
+        System.out.println();
     }
-
-
-
-    public void normalAtk(Character other) {
+    @Override
+    public final void normalAtk(Character other) {
         this.decStm();
         if (ThreadLocalRandom.current().nextDouble() < this.weapon.getAccuracy()) {
             Integer dmg = this.getAtk();
             other.decHp(dmg);
+            System.out.println(this.getName() + "->" + other.getName() + " -" + dmg + " hp.");
+
+            if(other.getHp() <= 0){
+                System.out.println(other.dies());
+            }else{
+                System.out.println(other.takesDmg());
+            }
         } else {
-            System.out.println("You have missed!");
+            System.out.println(this.getName() + "->You have missed!");
         }
     }
     @Override
     public void skill(Character other) {
         this.decStm();
-        //System.err.println("SKILL UNDEFINED"); 
     }
     @Override
     public void ult(Character other) {
         this.decStm();
         this.decStm();
-        //System.err.println("ULT UNDEFINED"); 
     }
     @Override
-    public void applyWeaponBuff() {
+    public final void applyWeaponBuff() {
         this.weapon.applyBuff(this);
     }
     @Override
@@ -190,15 +204,16 @@ public abstract class Character implements Actions{
     }
     @Override
     public String takesDmg() {
-        System.out.println("ouch");
+        return this.getName() + ": ouch";   
     }
     @Override
     public String dies() {
-        System.out.println("im dead :("); 
-        setHp(0); //CHECK      
+        setHp(0); //CHECK 
+        this.setIsAlive(false);
+        return this.getName() + ": Im dead :(";  
     }
     @Override
     public String wins() {
-        System.out.println("YIPPY");
+        return this.getName() + ": YIPPY";
     }
 }

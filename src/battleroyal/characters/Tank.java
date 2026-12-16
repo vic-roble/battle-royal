@@ -1,4 +1,6 @@
-package battleRoyal;
+package battleroyal.characters;
+import battleroyal.weapons.*;
+
 
 public abstract class Tank extends Character {
 //VARS

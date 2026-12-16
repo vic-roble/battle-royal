@@ -1,4 +1,6 @@
-package battleRoyal;
+package battleroyal.weapons;
+
+import battleroyal.characters.Character;
 
 public class Toreto extends Weapon{
     public static final String name = "Toreto (You don't turn your back on family.)";
