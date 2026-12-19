@@ -20,20 +20,27 @@ public class Eliseo extends Support{
 //METHODS
     @Override
     public void ult(Character other) {
-        //RESURRECT, PRO: ogHp CONS: -5atk, +1stm enemy
+        //RESURRECT, PRO: ogHp CONS: -5atk
         super.ult(other);
         this.setHp(HP_DEF);
         this.decAtk(5);
-        other.incStm();
 
         try (BufferedWriter writer = new BufferedWriter(
             new FileWriter("results.txt", true))) {
-            System.out.println(this.getName() + " ogHp, -5atk " + other.getName() + " +1stm");
-            writer.write(this.getName() + " ogHp, -5atk " + other.getName() + " +1stm");
+            System.out.println(this.getName() + " ogHp, -5atk ");
+            writer.write(this.getName() + " ogHp, -5atk ");
             writer.newLine();
 
         } catch (IOException e) {
             System.out.println("Error saving results: " + e.getMessage());
         }
+
+    }
+
+
+    @Override
+    public String describe() {
+        // TODO Auto-generated method stub
+        return "[normalatk]=stm-1, atk-"+this.getAtk()+"accuracy:"+ this.getWeapon().getAccuracy() + "--- [skill]= stm-2, atk+10, hp-5 --- [ult]= stm-5, atk-5, hp=100 --- [skip]= save stm";
     }
 }

@@ -2,7 +2,6 @@ package battleroyal.characters;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
-
 import battleroyal.weapons.*;
 
 

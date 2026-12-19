@@ -249,16 +249,27 @@ public class Game {
 
     static void showAllWeapons(){
         System.out.println(new Dbsword().describe());
+        System.out.println(new Dbsword().toString());
         System.out.println(new Aegis().describe());
+        System.out.println(new Aegis().toString());
         System.out.println(new Chimera().describe());
+        System.out.println(new Chimera().toString());
         System.out.println(new Dread().describe());
+        System.out.println(new Dread().toString());
         System.out.println(new Frostbite().describe());
+        System.out.println(new Frostbite().toString());
         System.out.println(new Loki().describe());
+        System.out.println(new Loki().toString());
         System.out.println(new Eclipse().describe());
+        System.out.println(new Eclipse().toString());
         System.out.println(new TH().describe());
+        System.out.println(new TH().toString());
         System.out.println(new Kryon().describe());
+        System.out.println(new Kryon().toString());
         System.out.println(new Tempo().describe());
+        System.out.println(new Tempo().toString());
         System.out.println(new Toreto().describe());
+        System.out.println(new Toreto().toString());
     }
 
     public void play(){
