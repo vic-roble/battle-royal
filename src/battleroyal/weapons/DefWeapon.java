@@ -6,4 +6,10 @@ public class DefWeapon extends Weapon{
     public DefWeapon(Double accuracy){
         super(name, accuracy);
     }
+
+    @Override
+    public String describe() {
+        // TODO Auto-generated method stub
+        return null;
+    }
 }

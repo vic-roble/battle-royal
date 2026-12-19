@@ -43,4 +43,6 @@ public abstract class Weapon {
     public void applyBuff(Character character){
         
     }
+
+    public abstract String describe();
 }
