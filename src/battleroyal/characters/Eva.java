@@ -7,7 +7,7 @@ import battleroyal.weapons.*;
 
 public class Eva extends Support{
 //VARS
-    public static final String name = "Eva";
+    public static final String name = "EVA";
 
 //CONS
     public Eva(Weapon weapon){
@@ -39,6 +39,6 @@ public class Eva extends Support{
     @Override
     public String describe() {
         // TODO Auto-generated method stub
-        return "[normalatk]=stm-1, atk-"+this.getAtk()+"accuracy:"+ this.getWeapon().getAccuracy() + "--- [skill]= stm-2, atk+10, hp-5 --- [ult]= stm-5, hp+20, hp+10 enemy --- [skip]= save stm";
+        return "[normalatk]=stm-1, atk-"+this.getAtk()+"accuracy:"+ this.getWeapon().getAccuracy() + "--- \n[skill]= stm-2, atk+10, hp-5 --- \n[ult]= stm-5, hp+20, hp+10 enemy --- [skip]= save stm";
     }
 }

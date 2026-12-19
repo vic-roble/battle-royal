@@ -17,7 +17,7 @@ public class Frostbite extends Weapon{
 
     @Override
     public String describe() {
-        return "--- Vara Frostbite ---" + "Una vara creada a partir de cristales de hielo eterno" 
+        return "--- [VARA (FROSTBITE)] ---" + "Una vara creada a partir de cristales de hielo eterno" 
         + "Su energía permite ralentizar a los rivales y mantener el control del combate" ;
     }
 }

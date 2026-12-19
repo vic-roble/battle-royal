@@ -17,7 +17,7 @@ public class Dread extends Weapon{
 
     @Override
     public String describe() {
-        return "--- Escopeta Dread ---" + "Una escopeta pesada diseñada para ofrecer una gran potencia en distancias cortas."
+        return "--- [ESCOPETA (DREAD)] ---" + "Una escopeta pesada diseñada para ofrecer una gran potencia en distancias cortas."
          +"Su peso y retroceso dificultan los movimientos prolongados " ;
     }
 }

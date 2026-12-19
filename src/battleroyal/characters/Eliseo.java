@@ -7,7 +7,7 @@ import battleroyal.weapons.*;
 
 public class Eliseo extends Support{
 //VARS
-    public static final String name = "Eliseo";
+    public static final String name = "ELISEO";
 
 //CONS
     public Eliseo(Weapon weapon){
@@ -41,6 +41,6 @@ public class Eliseo extends Support{
     @Override
     public String describe() {
         // TODO Auto-generated method stub
-        return "[normalatk]=stm-1, atk-"+this.getAtk()+"accuracy:"+ this.getWeapon().getAccuracy() + "--- [skill]= stm-2, atk+10, hp-5 --- [ult]= stm-5, atk-5, hp=100 --- [skip]= save stm";
+        return "[normalatk]=stm-1, atk-"+this.getAtk()+"accuracy:"+ this.getWeapon().getAccuracy() + "--- \n[skill]= stm-2, atk+10, hp-5 --- \n[ult]= stm-5, atk-5, hp=100 --- [skip]= save stm";
     }
 }

@@ -15,7 +15,7 @@ public class Kryon extends Weapon{
 
     @Override
     public String describe() {
-        return "--- Pistola Kryon ---" +
+        return "--- [PISTOLA (KRYON)] ---" +
          "Una pistola experimental que utiliza impulsos eléctricos para neutralizar a sus enemigos" +
          "Es ligera y consume poca energía física. ";
     }

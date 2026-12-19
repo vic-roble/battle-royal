@@ -16,7 +16,7 @@ public class Loki extends Weapon{
 
     @Override
     public String describe() {
-        return "--- Dagas de Loki ---" + 
+        return "--- [DAGAS DE (LOKI)] ---" + 
         "Dos dagas casi invisibles que parecen desaparecer entre las sombras" + 
         "Están diseñadas para personajes ágiles que prefieren la velocidad y la movilidad antes que la resistencia.";
     }

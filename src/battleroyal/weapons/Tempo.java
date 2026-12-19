@@ -16,7 +16,7 @@ public class Tempo extends Weapon{
 
     @Override
     public String describe() {
-        return "---- Báculo Tempo ---" + "Un báculo que contiene una pequeña dimensión oscura en su interior" + 
+        return "---- [BÁCULO (TEMPO)] ---" + "Un báculo que contiene una pequeña dimensión oscura en su interior" + 
         "Permite canalizar energía del vacío y debilitar poco a poco a los rivales. ";
     }
 }

@@ -234,7 +234,7 @@ public class Game {
                 return new Loki();  
             case ECLIPSE:
                 return new Eclipse();   
-            case TH:
+            case TITAN:
                 return new TH();    
             case KRYON:
                 return new Kryon();

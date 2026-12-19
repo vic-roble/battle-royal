@@ -7,7 +7,7 @@ import battleroyal.weapons.*;
 
 public class Galilea extends Tank{
 //VARS
-    public static final String name = "Galilea";
+    public static final String name = "GALILEA";
 
 //CONS
     public Galilea(Weapon weapon){

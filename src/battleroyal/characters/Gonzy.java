@@ -7,7 +7,7 @@ import battleroyal.weapons.*;
 
 public class Gonzy extends Tank{
 //VARS
-    public static final String name = "Gonzy";
+    public static final String name = "GONZY";
 
 //CONS
     public Gonzy(Weapon weapon){
@@ -39,6 +39,6 @@ public class Gonzy extends Tank{
     @Override
     public String describe() {
         // TODO Auto-generated method stub
-        return "[normalatk]=stm-1, atk-"+this.getAtk()+"accuracy:"+ this.getWeapon().getAccuracy() + "--- [skill]= stm-2, atk+15, hp-10 --- [ult]= stm-5, stm+3, stm-2 enemy --- [skip]= save stm";
+        return "[normalatk]=stm-1, atk-"+this.getAtk()+"accuracy:"+ this.getWeapon().getAccuracy() + "--- \n[skill]= stm-2, atk+15, hp-10 --- \n[ult]= stm-5, stm+3, stm-2 enemy --- [skip]= save stm";
     }
 }

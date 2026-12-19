@@ -16,7 +16,7 @@ public class Eclipse extends Weapon{
 
     @Override
     public String describe() {
-        return "--- Eclipse - Libro hechizos ---" 
+        return "--- [LIBRO HECHIZOS (ECLIPSE)] ---" 
         + "Un libro de hechizos prohibidos que contiene conocimientos sobre magia defensiva y protección"
          + "Es ideal para quienes prefieren resistir los ataques y controlar el combate." ;
     }

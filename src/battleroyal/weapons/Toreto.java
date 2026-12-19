@@ -16,7 +16,7 @@ public class Toreto extends Weapon{
 
     @Override
     public String describe() {
-        return "--- Toreto ---" +
+        return "--- [TORETO] ---" +
          "You don't turn your back on family " ;
     }
 

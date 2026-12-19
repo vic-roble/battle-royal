@@ -16,7 +16,7 @@ public class Chimera extends Weapon{
 
     @Override
     public String describe() {
-        return "--- Escopeta Chimera ---" + "Un arma tecnológica diseñada para ofrecer un rendimiento equilibrado." 
+        return "--- [ESCOPETA (CHIMERA)] ---" + "Un arma tecnológica diseñada para ofrecer un rendimiento equilibrado." 
         +  "No destaca especialmente en ninguna estadística, pero tampoco presenta grandes debilidades. " ;
     }
 }

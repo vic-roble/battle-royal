@@ -16,7 +16,7 @@ public class TH extends Weapon{
     } 
     @Override
     public String describe() {
-        return "--- Titan Hammer ---" + 
+        return "--- [(TITAN) HAMMER] ---" + 
         "Un enorme martillo fabricado con materiales extremadamente resistentes."+
         " Su peso proporciona una gran sensación de seguridad y potencia, aunque limita la agilidad de quien lo utiliza.";
     }

@@ -17,7 +17,7 @@ public class Aegis extends Weapon{
 
     @Override
     public String describe() {
-        return "--- Escudo Aegis ---" 
+        return "--- [ESCUDO (AEGIS)]---" 
         + "Escudo capaz de generar una barrera de energía alrededor de su portador." 
         + "Sacrifica capacidad ofensiva para proporcionar una mayor protección. " ;
     }

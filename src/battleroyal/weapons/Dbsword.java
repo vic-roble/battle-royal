@@ -16,7 +16,7 @@ public class Dbsword extends Weapon{
 
     @Override
     public String describe() {
-        return "--- Demonblood Sword ---"
+        return "--- [(DEMONOBLOOD) SWORD] ---"
             + "Una antigua katana cuya hoja brilla con un resplandor rojizo" + 
             " Se dice que absorbe la energía vital de su portador para aumentar su poder" +
              "Es ligera, rápida y peligrosa, pero exige asumir ciertos riesgos. ";
