@@ -1,0 +1,21 @@
+Eliseo->You have missed!
+Robot2->Eliseo -15 hp.
+Robot3->Eliseo -15 hp.
+Robot4->Robot2 -15 hp.
+Robot5->Robot4 -15 hp.
+Robot6->You have missed!
+[[ROUND 1]][[ROUND 1]]Eva->You have missed!
+Robot3->Eliseo -15 hp.
+Robot4->Robot4 -15 hp.
+Robot5->Robot6 -15 hp.
+[[ROUND 2]][[ROUND 1]]Robot2->Robot5 -15 hp.
+Robot3->Robot3 -15 hp.
+Robot4->Robot2 -15 hp.
+Robot6->Robot4 -15 hp.
+[[ROUND 2]]Eva->Robot6 -20 hp.
+Date: 2026-12-19
+Players: 1
+Difficulty: EASY
+Rounds: 2
+Winner: Eva
+-------------------------
