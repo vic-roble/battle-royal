@@ -1,4 +1,8 @@
 package battleroyal.characters;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+
 import battleroyal.weapons.*;
 
 public class Eva extends Support{
@@ -20,5 +24,15 @@ public class Eva extends Support{
         super.ult(other);
         other.incHp(20);
         this.incHp(40);
+
+        try (BufferedWriter writer = new BufferedWriter(
+            new FileWriter("results.txt", true))) {
+            System.out.println(this.getName() + "+40hp " + other. getName() + "+20hp");
+            writer.write(this.getName() + "+40hp " + other. getName() + "+20hp");
+            writer.newLine();
+
+        } catch (IOException e) {
+            System.out.println("Error saving results: " + e.getMessage());
+        }
     }
 }

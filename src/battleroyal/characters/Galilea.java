@@ -1,4 +1,8 @@
 package battleroyal.characters;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+
 import battleroyal.weapons.*;
 
 public class Galilea extends Tank{
@@ -21,5 +25,15 @@ public class Galilea extends Tank{
         other.decAtk(10);
         Integer newhp = (this.getHp() * 3/4); 
         this.setHp(newhp);
+
+        try (BufferedWriter writer = new BufferedWriter(
+            new FileWriter("results.txt", true))) {
+            System.out.println(this.getName() + "hpx0.75 " + other. getName() + "-10atk");
+            writer.write(this.getName() + "hpx0.75 " + other. getName() + "-10atk");
+            writer.newLine();
+
+        } catch (IOException e) {
+            System.out.println("Error saving results: " + e.getMessage());
+        }
     }
 }
