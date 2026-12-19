@@ -22,10 +22,6 @@ public class Game {
     private Difficulty difficulty;
     private Integer noPlayers;
     private Character[] players;
-    
-    public enum  WeaponsE{
-        DEMONSWORD, FAN, TORETO //enum weapons
-    }
 
 //CONSTRUCTOR
     public Game(Integer noPlayers, Difficulty difficulty, Scanner sc){
@@ -204,7 +200,7 @@ public class Game {
     }
 
     static Weapon chooseWeapon(Scanner sc){
-        WeaponsE myWeapon = null;
+        WeaponType myWeapon = null;
         boolean valid = false;
 
         while (!valid) {
@@ -215,7 +211,7 @@ public class Game {
                 System.out.print("Choose a weapon: ");
                 String input = sc.nextLine().toUpperCase();
 
-                myWeapon = WeaponsE.valueOf(input);
+                myWeapon = WeaponType.valueOf(input);
                 valid = true;
 
             } catch (IllegalArgumentException e) {
@@ -243,7 +239,7 @@ public class Game {
 
     public void play(){
         while(true){
-            this.round ++;
+            this.nextRound();            
             System.out.println("\n[[[ROUND NO " + this.getRound() + "]]]");
             for(int i = 0; i < noPlayers; i++){
                 if(players[i].getIsAlive()){
@@ -257,16 +253,27 @@ public class Game {
                     turnRobot(players[i]);
                     if (checkWin()) return;
                 }
-            }
-
-            this.nextRound();
+            }   
         }
     }
 
     public void nextRound(){
         this.round ++;
-        for(int i = 0; i < MAX_PLAYERS; i ++){
-            players[i].incStm();
+        try (BufferedWriter writer = new BufferedWriter(
+            new FileWriter("results.txt", true))) {
+            writer.write("[[ROUND " + this.getRound() +"]]");
+        } catch (IOException e) {
+            System.out.println("Error saving results: " + e.getMessage());
+        }
+
+        if (this.getRound() % 3 == 0){
+            for(int i = 0; i < MAX_PLAYERS; i ++){
+                players[i].incStm(3);
+            }
+        }else{
+            for(int i = 0; i < MAX_PLAYERS; i ++){
+                players[i].incStm();
+            }
         }
     }
 

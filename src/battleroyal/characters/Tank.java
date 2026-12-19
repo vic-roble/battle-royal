@@ -19,4 +19,12 @@ public abstract class Tank extends Character {
     public String toString() {
         return "TANK: " + super.toString();
     }
+
+    @Override
+    public void skill() {
+        // TODO Auto-generated method stub
+        super.skill();
+        incAtk(15);
+        decHp(10);
+    }
 }

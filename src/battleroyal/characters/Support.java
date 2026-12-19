@@ -19,4 +19,12 @@ public abstract class Support extends Character{
     public String toString() {
         return "SUPPORT: " + super.toString();
     }
+
+    @Override
+    public void skill() {
+        // TODO Auto-generated method stub
+        super.skill();
+        this.incAtk(10);
+        this.decHp(5);
+    }
 }

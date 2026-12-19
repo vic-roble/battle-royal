@@ -19,7 +19,9 @@ public abstract class Damage extends Character{
         return "DAMAGE: " + super.toString();
     }
     @Override
-    public void skill(Character other) {
-        super.skill(other);
+    public void skill() {
+        super.skill();
+        incAtk(5);
+        decHp(5);
     }
 }

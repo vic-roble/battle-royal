@@ -4,6 +4,10 @@ import battleroyal.actions.*;
 import battleroyal.weapons.*;
 import battleroyal.enums.*;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.time.LocalDate;
 import java.util.Scanner;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -159,7 +163,7 @@ public abstract class Character implements Actions{
                 this.normalAtk(other);
                 break;
             case SKILL:
-                this.skill(other);
+                this.skill();
                 break;
             case ULT:
                 this.ult(other);
@@ -171,28 +175,37 @@ public abstract class Character implements Actions{
     @Override
     public final void normalAtk(Character other) {
         this.decStm();
-        if (ThreadLocalRandom.current().nextDouble() < this.weapon.getAccuracy()) {
-            Integer dmg = this.getAtk();
-            other.decHp(dmg);
-            System.out.println(this.getName() + "->" + other.getName() + " -" + dmg + " hp.");
+        try (BufferedWriter writer = new BufferedWriter(
+            new FileWriter("results.txt", true))) {
+            if (ThreadLocalRandom.current().nextDouble() < this.weapon.getAccuracy()) {
+                Integer dmg = this.getAtk();
+                other.decHp(dmg);
+                System.out.println(this.getName() + "->" + other.getName() + " -" + dmg + " hp.");
+                writer.write(this.getName() + "->" + other.getName() + " -" + dmg + " hp.");
+                writer.newLine();
 
-            if(other.getHp() <= 0){
-                System.out.println(other.dies());
-            }else{
-                System.out.println(other.takesDmg());
+                if(other.getHp() <= 0){
+                    System.out.println(other.dies());
+                }else{
+                    System.out.println(other.takesDmg());
+                }
+            } else {
+                System.out.println(this.getName() + "->You have missed!");
+                writer.write(this.getName() + "->You have missed!");
+                writer.newLine();
             }
-        } else {
-            System.out.println(this.getName() + "->You have missed!");
+
+        } catch (IOException e) {
+            System.out.println("Error saving results: " + e.getMessage());
         }
     }
     @Override
-    public void skill(Character other) {
-        this.decStm();
+    public void skill() {
+        this.decStm(2);
     }
     @Override
     public void ult(Character other) {
-        this.decStm();
-        this.decStm();
+        this.decStm(5);
     }
     @Override
     public final void applyWeaponBuff() {

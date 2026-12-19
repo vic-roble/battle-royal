@@ -3,8 +3,8 @@ package battleroyal.enums;
 public enum ActionType {
     SKIP(0), 
     NORMALATK(1), 
-    SKILL(1), 
-    ULT(2); 
+    SKILL(2), 
+    ULT(5); 
 
     private final int stmCost;
 
