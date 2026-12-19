@@ -1,10 +1,10 @@
 package battleroyal.weapons;
 import battleroyal.characters.Character;
 
-public class Void extends Weapon{
-    public static final String name = "Void";
+public class Tempo extends Weapon{
+    public static final String name = "Tempo";
 
-    public Void(){
+    public Tempo(){
         super(name, 1.0, "atk+5, hp+3");
     }
 
@@ -16,7 +16,7 @@ public class Void extends Weapon{
 
     @Override
     public String describe() {
-        return "---- Báculo Void ---" + "Un báculo que contiene una pequeña dimensión oscura en su interior" + 
+        return "---- Báculo Tempo ---" + "Un báculo que contiene una pequeña dimensión oscura en su interior" + 
         "Permite canalizar energía del vacío y debilitar poco a poco a los rivales. ";
     }
 }
