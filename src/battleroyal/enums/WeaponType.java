@@ -1,5 +1,8 @@
 package battleroyal.enums;
 
 public enum WeaponType {
-    DEMONSWORD, FAN, TORETO 
+
+    DBSWORD, AEGIS, DEFWEAPON, CHIMERA,  DREAD, FROSTBITE,
+    LOKI, ECLIPSE, TH, KRYON, TEMPO, TORETO
 }
+

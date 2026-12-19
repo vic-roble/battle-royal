@@ -220,21 +220,45 @@ public class Game {
         }
 
         switch (myWeapon) {
-            case DEMONSWORD:
-                return new Dsword();
-            case FAN:
-                return new Fan();
+            case DBSWORD:
+                return new Dbsword();
+            case CHIMERA:
+                return new Chimera();
             case TORETO:
                 return new Toreto();
+            case DREAD:
+                return new Dread();
+            case FROSTBITE:
+                return new Frostbite();
+            case LOKI:
+                return new Loki();  
+            case ECLIPSE:
+                return new Eclipse();   
+            case TH:
+                return new TH();    
+            case KRYON:
+                return new Kryon();
+            case TEMPO:
+                return new Tempo();
+            case AEGIS:
+                return new Aegis();
             default:
                 return null;
         }
     }
 
     static void showAllWeapons(){
-        System.out.println(new Dsword().toString());
-        System.out.println(new Fan().toString());
-        System.out.println(new Toreto().toString());
+        System.out.println(new Dbsword().describe());
+        System.out.println(new Aegis().describe());
+        System.out.println(new Chimera().describe());
+        System.out.println(new Dread().describe());
+        System.out.println(new Frostbite().describe());
+        System.out.println(new Loki().describe());
+        System.out.println(new Eclipse().describe());
+        System.out.println(new TH().describe());
+        System.out.println(new Kryon().describe());
+        System.out.println(new Tempo().describe());
+        System.out.println(new Toreto().describe());
     }
 
     public void play(){
