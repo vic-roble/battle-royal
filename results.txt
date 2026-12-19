@@ -1,0 +1,23 @@
+[[ROUND 1]]Gonzy+15 atk, -10hp
+Karla->Gonzy -40 hp.
+Robot3->Robot6 -20 hp.
+Robot4->Karla -20 hp.
+Robot5->Robot5 -20 hp.
+Robot6->Robot4 -20 hp.
+[[ROUND 2]]Gonzy->Karla -50 hp.
+Karla->Gonzy -40 hp.
+Robot3->Gonzy -20 hp.
+Robot4->Robot6 -20 hp.
+Robot5->Karla -20 hp.
+Robot6->Robot3 -20 hp.
+[[ROUND 3]]Gonzy+15 atk, -10hp
+Robot3->Robot5 -20 hp.
+Robot4->Robot6 -20 hp.
+Robot5->Robot4 -20 hp.
+Robot6->Robot4 -20 hp.
+[[ROUND 4]]Karla-15atk Gonzyhpx0.5
+Robot3->Robot3 -20 hp.
+Robot4->Gonzy -20 hp.
+Robot5->Gonzy -20 hp.
+Robot6->Robot3 -20 hp.
+[[ROUND 5]]
