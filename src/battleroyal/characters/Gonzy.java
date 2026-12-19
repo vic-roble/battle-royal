@@ -20,19 +20,25 @@ public class Gonzy extends Tank{
 //METHODS
     @Override
     public void ult(Character other) {
-        //ENERGY VAMPIRE, PRO: +1stm, -1stm enemy
+        //ENERGY VAMPIRE, PRO: +3stm, -22stm enemy
         super.ult(other);
-        other.decStm();; 
+        other.decStm(2);
         this.incStm(3);
 
         try (BufferedWriter writer = new BufferedWriter(
             new FileWriter("results.txt", true))) {
-            System.out.println(this.getName() + "+3stm " + other. getName() + "-1stm");
-            writer.write(this.getName() + "+3stm " + other. getName() + "-1stm");
+            System.out.println(this.getName() + "+3stm " + other. getName() + "-2stm");
+            writer.write(this.getName() + "+3stm " + other. getName() + "-2stm");
             writer.newLine();
 
         } catch (IOException e) {
             System.out.println("Error saving results: " + e.getMessage());
         }
+    }
+
+    @Override
+    public String describe() {
+        // TODO Auto-generated method stub
+        return "[normalatk]=stm-1, atk-"+this.getAtk()+"accuracy:"+ this.getWeapon().getAccuracy() + "--- [skill]= stm-2, atk+15, hp-10 --- [ult]= stm-5, stm+3, stm-2 enemy --- [skip]= save stm";
     }
 }

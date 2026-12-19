@@ -1,23 +1,57 @@
-[[ROUND 1]]Gonzy+15 atk, -10hp
-Karla->Gonzy -40 hp.
-Robot3->Robot6 -20 hp.
-Robot4->Karla -20 hp.
+[[ROUND 1]]
+Kaue->You have missed!
+Eliseo+10 atk, -5hp
+Robot3->Eliseo -20 hp.
+Robot4->Robot6 -20 hp.
+Robot5->Eliseo -20 hp.
+Robot6->Kaue -20 hp.
+[[ROUND 2]]
+Eliseo->Kaue -30 hp.
+Robot3->Kaue -20 hp.
+Robot4->Eliseo -20 hp.
+Robot5->Robot6 -20 hp.
+Robot6->Eliseo -20 hp.
+[[ROUND 3]]
+Kaue+5 atk, -5hp
+Eliseo->Kaue -30 hp.
+Robot3->Robot4 -20 hp.
+Robot4->Robot3 -20 hp.
 Robot5->Robot5 -20 hp.
-Robot6->Robot4 -20 hp.
-[[ROUND 2]]Gonzy->Karla -50 hp.
-Karla->Gonzy -40 hp.
-Robot3->Gonzy -20 hp.
-Robot4->Robot6 -20 hp.
-Robot5->Karla -20 hp.
 Robot6->Robot3 -20 hp.
-[[ROUND 3]]Gonzy+15 atk, -10hp
-Robot3->Robot5 -20 hp.
-Robot4->Robot6 -20 hp.
-Robot5->Robot4 -20 hp.
+[[ROUND 4]]
+Eliseo->Robot6 -30 hp.
+Robot3->Robot6 -20 hp.
+Robot4->Eliseo -20 hp.
+Robot5->Robot3 -20 hp.
 Robot6->Robot4 -20 hp.
-[[ROUND 4]]Karla-15atk Gonzyhpx0.5
-Robot3->Robot3 -20 hp.
-Robot4->Gonzy -20 hp.
-Robot5->Gonzy -20 hp.
-Robot6->Robot3 -20 hp.
 [[ROUND 5]]
+Robot3->Robot4 -20 hp.
+Robot4->Robot5 -20 hp.
+Robot5->Robot5 -20 hp.
+Robot6->Robot6 -20 hp.
+[[ROUND 6]]
+Robot3->Robot4 -20 hp.
+Robot4->Robot4 -20 hp.
+Robot5->Robot5 -20 hp.
+Robot6->Robot5 -20 hp.
+[[ROUND 7]]
+Robot3->Robot6 -20 hp.
+Robot4->Robot3 -20 hp.
+Robot5->Robot4 -20 hp.
+Robot6->Robot3 -20 hp.
+[[ROUND 8]]
+Robot3->Robot4 -20 hp.
+Robot4->Robot5 -20 hp.
+Robot5->Robot6 -20 hp.
+[[ROUND 9]]
+Robot3->Robot3 -20 hp.
+Robot4->Robot3 -20 hp.
+Robot5->Robot3 -20 hp.
+[[ROUND 10]]
+Robot4->Robot4 -20 hp.
+Date: 2026-12-19
+Players: 2
+Difficulty: HARD
+Rounds: 10
+Winner: Robot5
+-------------------------

@@ -20,19 +20,25 @@ public class Kaue extends Damage{
 //METHODS
     @Override
     public void ult(Character other) {
-        //BURST, PRO: -60hp enemy CONS: -2 stm
+        //BURST, PRO: -60hp enemy CONS: -10 atk
         super.ult(other);
         other.decHp(60);
-        this.decStm(2);
+        this.decAtk(10);
 
         try (BufferedWriter writer = new BufferedWriter(
             new FileWriter("results.txt", true))) {
-            System.out.println(this.getName() + "-2stm " + other. getName() + "-60hp");
-            writer.write(this.getName() + "-2stm " + other. getName() + "-60hp");
+            System.out.println(this.getName() + "-10atk " + other. getName() + "-60hp");
+            writer.write(this.getName() + "-10atk " + other. getName() + "-60hp");
             writer.newLine();
 
         } catch (IOException e) {
             System.out.println("Error saving results: " + e.getMessage());
         }
+    }
+
+    @Override
+    public String describe() {
+        // TODO Auto-generated method stub
+        return "[normalatk]=stm-1, atk-"+this.getAtk()+"accuracy:"+ this.getWeapon().getAccuracy() + "--- [skill]= stm-2, atk+5, hp-5 --- [ult]= stm-5, atk-10, hp-60 enemy--- [skip]= save stm";
     }
 }

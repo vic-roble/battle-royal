@@ -36,4 +36,11 @@ public class Galilea extends Tank{
             System.out.println("Error saving results: " + e.getMessage());
         }
     }
+
+    @Override
+    public String describe() {
+        // TODO Auto-generated method stub
+        return "[normalatk]=stm-1, atk-"+this.getAtk()+"accuracy:"+ this.getWeapon().getAccuracy() + "--- [skill]= stm-2, atk+15, hp-10 --- [ult]= stm-5, atk-10 enemy, hp*0.75 --- [skip]= save stm";
+    }
+
 }
