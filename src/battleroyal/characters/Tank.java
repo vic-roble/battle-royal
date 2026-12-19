@@ -2,8 +2,6 @@ package battleroyal.characters;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.concurrent.ThreadLocalRandom;
-
 import battleroyal.weapons.*;
 
 

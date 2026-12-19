@@ -294,9 +294,10 @@ public class Game {
 
     public void nextRound(){
         this.round ++;
+        displayCharacters();
         try (BufferedWriter writer = new BufferedWriter(
             new FileWriter("results.txt", true))) {
-            writer.write("[[ROUND " + this.getRound() +"]]");
+            writer.write("[[ROUND " + this.getRound() +"]]\n");
         } catch (IOException e) {
             System.out.println("Error saving results: " + e.getMessage());
         }
