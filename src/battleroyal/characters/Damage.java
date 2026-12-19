@@ -1,4 +1,8 @@
 package battleroyal.characters;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+
 import battleroyal.weapons.*;
 
 public abstract class Damage extends Character{
@@ -23,5 +27,15 @@ public abstract class Damage extends Character{
         super.skill();
         incAtk(5);
         decHp(5);
+
+        try (BufferedWriter writer = new BufferedWriter(
+            new FileWriter("results.txt", true))) {
+            System.out.println(this.getName() + " +5 atk, -5hp");
+            writer.write(this.getName() + "+5 atk, -5hp");
+            writer.newLine();
+
+        } catch (IOException e) {
+            System.out.println("Error saving results: " + e.getMessage());
+        }
     }
 }

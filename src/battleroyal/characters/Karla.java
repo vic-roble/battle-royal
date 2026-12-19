@@ -1,4 +1,8 @@
 package battleroyal.characters;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+
 import battleroyal.weapons.*;
 
 public class Karla extends Damage{
@@ -21,5 +25,15 @@ public class Karla extends Damage{
         Integer oghp = other.getHp();
         other.setHp(oghp / 2);
         this.decHp(15);
+
+        try (BufferedWriter writer = new BufferedWriter(
+            new FileWriter("results.txt", true))) {
+            System.out.println(this.getName() + "-15atk " + other. getName() + "hpx0.5");
+            writer.write(this.getName() + "-15atk " + other. getName() + "hpx0.5");
+            writer.newLine();
+
+        } catch (IOException e) {
+            System.out.println("Error saving results: " + e.getMessage());
+        }
     }
 }

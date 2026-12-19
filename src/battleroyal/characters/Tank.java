@@ -1,4 +1,9 @@
 package battleroyal.characters;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.concurrent.ThreadLocalRandom;
+
 import battleroyal.weapons.*;
 
 
@@ -26,5 +31,15 @@ public abstract class Tank extends Character {
         super.skill();
         incAtk(15);
         decHp(10);
+
+        try (BufferedWriter writer = new BufferedWriter(
+            new FileWriter("results.txt", true))) {
+            System.out.println(this.getName() + " +15 atk, -10hp");
+            writer.write(this.getName() + "+15 atk, -10hp");
+            writer.newLine();
+
+        } catch (IOException e) {
+            System.out.println("Error saving results: " + e.getMessage());
+        }
     }
 }
