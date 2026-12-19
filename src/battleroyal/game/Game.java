@@ -325,7 +325,7 @@ public class Game {
 
         while (!valid) {
             try {
-                System.out.print("\nPlayer " + (n+1) + ". " + myCharacter.describe() + "Choose an action: ");
+                System.out.print("\nPlayer " + (n+1) + ".\n" + myCharacter.describe() + "\n\nChoose an action: ");
                 String input = sc.nextLine().toUpperCase();
 
                 myAction = ActionType.valueOf(input);
