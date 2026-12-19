@@ -8,7 +8,6 @@ import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDate;
-import java.util.Scanner;
 import java.util.concurrent.ThreadLocalRandom;
 
 public abstract class Character implements Actions{
@@ -133,45 +132,6 @@ public abstract class Character implements Actions{
     }
 
 //METHODS Actions
-    @Override
-    public final void action(Character other, Scanner sc){
-        ActionType myAction = null;
-        boolean valid = false;
-
-        while (!valid) {
-            try {
-                System.out.print("\n" + this.describe() + "Choose an action: ");
-                String input = sc.nextLine().toUpperCase();
-
-                myAction = ActionType.valueOf(input);
-                if (this.getStm() < myAction.getStmCost()) {
-                    throw new Exception("You do not have enough stamina to perform this action.");
-                }
-                valid = true;
-
-            } catch (IllegalArgumentException e) {
-                System.out.println("Invalid action! Try again.");
-            } catch (Exception e) {
-                System.out.println(e.getMessage());
-            }
-        }
-
-        switch (myAction) {
-            case SKIP:
-                break;
-            case NORMALATK:
-                this.normalAtk(other);
-                break;
-            case SKILL:
-                this.skill();
-                break;
-            case ULT:
-                this.ult(other);
-                break;
-        }  
-
-        System.out.println();
-    }
     @Override
     public final void normalAtk(Character other) {
         this.decStm();

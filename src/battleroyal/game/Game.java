@@ -243,7 +243,7 @@ public class Game {
             System.out.println("\n[[[ROUND NO " + this.getRound() + "]]]");
             for(int i = 0; i < noPlayers; i++){
                 if(players[i].getIsAlive()){
-                    this.turn(players[i], i);
+                    this.ChooseAction(players[i], i);
                     if (checkWin()) return;
                 }
             }
@@ -293,7 +293,49 @@ public class Game {
         return false;
     }
 
-    public void turn(Character character, int n){
+    public void ChooseAction(Character myCharacter, int n){
+        ActionType myAction = null;
+        boolean valid = false;
+        int other;
+
+        while (!valid) {
+            try {
+                System.out.print("\nPlayer " + (n+1) + ". " + myCharacter.describe() + "Choose an action: ");
+                String input = sc.nextLine().toUpperCase();
+
+                myAction = ActionType.valueOf(input);
+                if (myCharacter.getStm() < myAction.getStmCost()) {
+                    throw new Exception("You do not have enough stamina to perform this action.");
+                }
+                valid = true;
+
+            } catch (IllegalArgumentException e) {
+                System.out.println("Invalid action! Try again.");
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+            }
+        }
+
+        switch (myAction) {
+            case SKIP:
+                break;
+            case NORMALATK:
+                other = ChooseEnemy(n);
+                myCharacter.normalAtk(this.players[other]);
+                break;
+            case SKILL:
+                myCharacter.skill();
+                break;
+            case ULT:
+                other = ChooseEnemy(n);
+                myCharacter.ult(this.players[other]);
+                break;
+        }  
+
+        System.out.println();
+    }
+
+    public int ChooseEnemy(int n){
         boolean valid = false;
         int mynum = -1;
 
@@ -322,7 +364,7 @@ public class Game {
             }
         }
 
-        character.action(this.players[mynum], sc);
+        return mynum;
     }
 
     public void turnRobot(Character robot){
