@@ -2,12 +2,10 @@ package battleroyal.characters;
 
 import battleroyal.actions.*;
 import battleroyal.weapons.*;
-import battleroyal.enums.*;
 
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.time.LocalDate;
 import java.util.concurrent.ThreadLocalRandom;
 
 public abstract class Character implements Actions{

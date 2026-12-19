@@ -9,7 +9,6 @@ public class Kryon extends Weapon{
     }
 
     public void applyBuff(Character character){
-
         character.incAtk(7);
         character.incHp(5);
     } 

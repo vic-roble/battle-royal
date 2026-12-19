@@ -40,9 +40,7 @@ public abstract class Weapon {
         return "WEAPON[name="+getName()+", accuracy="+getAccuracy()+", buff="+getBuff()+"]";
     }
 
-    public void applyBuff(Character character){
-        
-    }
+    public void applyBuff(Character character){};
 
     public abstract String describe();
 }
