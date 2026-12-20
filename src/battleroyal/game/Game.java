@@ -453,7 +453,7 @@ public class Game {
 
 //MAIN
     public static void main(String[] args) {
-        System.err.println("\n\n======WELCOME TO BATTLE ROYAL======");
+        System.err.println("\n\n====== WELCOME TO BATTLE ROYALE ======");
 
         Game myGame = createGame();
         myGame.play();
