@@ -294,7 +294,7 @@ public class Game {
 
     public void nextRound(){
         this.round ++;
-        displayCharacters();
+        
         try (BufferedWriter writer = new BufferedWriter(
             new FileWriter("results.txt", true))) {
             writer.write("[[ROUND " + this.getRound() +"]]\n");
@@ -302,7 +302,7 @@ public class Game {
             System.out.println("Error saving results: " + e.getMessage());
         }
 
-        if (this.getRound() % 3 == 0){
+        if (this.getRound() % 3 == 0){ 
             for(int i = 0; i < MAX_PLAYERS; i ++){
                 players[i].incStm(3);
             }
@@ -311,6 +311,8 @@ public class Game {
                 players[i].incStm();
             }
         }
+
+        displayCharacters();
     }
 
     public Boolean checkWin(){
@@ -427,6 +429,8 @@ public class Game {
     public void saveResults() {
         try (BufferedWriter writer = new BufferedWriter(
             new FileWriter("results.txt", true))) {
+            writer.write("-------------------------");
+            writer.newLine();
 
             writer.write("Date: " + LocalDate.now());
             writer.newLine();
