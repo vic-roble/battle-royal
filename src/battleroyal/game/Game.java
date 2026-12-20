@@ -150,17 +150,17 @@ public class Game {
             try {
                 System.out.println();
                 showAllCharacters();
-                System.out.print("\nPlayer." + (n+1) + " Choose a character: ");
+                System.out.print("\nArchon." + (n+1) + " Choose an archon: ");
                 String input = sc.nextLine().toUpperCase();
 
                 myCharacter = CharacterType.valueOf(input);
                 if (myBooleans[myCharacter.getId()] == false) {
-                    throw new Exception("That character has already been choosen.");
+                    throw new Exception("That archon has already been choosen.");
                 }
                 valid = true;
 
             } catch (IllegalArgumentException e) {
-                System.out.println("Invalid Character! Try again.");
+                System.out.println("Invalid Archon! Try again.");
             } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
@@ -381,16 +381,16 @@ public class Game {
             try {
                 System.out.println();
                 this.displayCharacters();
-                System.out.print("\nPlayer " + (n+1) + ". Choose who to attack: ");
+                System.out.print("\nArchon " + (n+1) + ". Choose who to attack: ");
                 mynum = sc.nextInt();
                 sc.nextLine();
                 mynum -=1;
 
                 if ((mynum < 0) || (mynum >= MAX_PLAYERS)) {
-                    throw new Exception("Not a valid player!");
+                    throw new Exception("Not a valid archon!");
                 }
                 if (players[mynum].getIsAlive() == false) {
-                    throw new Exception("Player choosen is already dead.");
+                    throw new Exception("Archon choosen is already dead.");
                 }
                 valid = true;
 
@@ -457,7 +457,7 @@ public class Game {
 
 //MAIN
     public static void main(String[] args) {
-        System.err.println("\n\n====== WELCOME TO BATTLE ROYALE ======");
+        System.err.println("\n\n====== WELCOME TO ARCHON FIELD ======");
 
         Game myGame = createGame();
         myGame.play();
