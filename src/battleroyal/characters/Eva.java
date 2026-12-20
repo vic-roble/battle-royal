@@ -39,10 +39,6 @@ public class Eva extends Support{
     @Override
     public String describe() {
         // TODO Auto-generated method stub
-<<<<<<< HEAD
-        return "[normalatk]=stm-1, atk-"+this.getAtk()+"accuracy:"+ this.getWeapon().getAccuracy() + "--- [skill]= stm-2, atk+10, hp-5 --- [ult]= stm-5, hp+20, hp+10 enemy --- [skip]= save stm";
-=======
         return "[normalatk]=stm-1, atk-"+this.getAtk()+"accuracy:"+ this.getWeapon().getAccuracy() + "--- \n[skill]= stm-2, atk+10, hp-5 --- \n[ult]= stm-5, hp+20, hp+10 enemy --- \n[skip]= save stm";
->>>>>>> 1e3dc466265b8e753b5e79763135c743e3d2fbdb
     }
 }
