@@ -11,7 +11,7 @@ public class Aegis extends Weapon{
     public void applyBuff(Character character){
 
         character.decAtk(10);
-        character.incHp(25);
+        character.incHp(35);
         character.decAtk(-10);
     } 
 
